@@ -21,5 +21,13 @@ appointment, UNESCO's henna listing and the world chess title match.
 
 `main.py` is Python 3.13, standard library only. It copies the
 pre-rendered `entry.png` stored beside it into `$MAKEFUN_OUTPUT_DIR`
-(or `/output` when the variable is unset). The output bytes are the
-committed PNG, unchanged, on every run.
+(or `/output` when the variable is unset), in chunks, and checks the
+delivered byte count against the source before reporting success.
+The output bytes are the committed PNG, unchanged, on every run.
+
+## Verified artifact
+
+- `entry.png`: 1024 × 1024 PNG, 152,704 bytes (limit 1 MiB)
+- sha256: `7ed31c27eaa51d6c1a4eb10e320e5ccda0d59e566846b15526c1603446eb5799`
+- Checked in a PIL-free Python venv: two consecutive runs of
+  `main.py` produced byte-identical output matching the hash above.
